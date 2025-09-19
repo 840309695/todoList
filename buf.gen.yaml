@@ -1,0 +1,19 @@
+version: v1
+plugins:
+  # Go 端 protobuf
+  - plugin: buf.build/protocolbuffers/go
+    out: server/gen
+    opt:
+      - paths=import
+      - module=todoapp/server/gen
+  # Go 端 connect
+  - plugin: buf.build/connectrpc/go
+    out: server/gen
+    opt:
+      - paths=import
+      - module=todoapp/server/gen
+  # Web 端 JS（protobuf-es，v2 统一生成服务与消息）
+  - plugin: buf.build/bufbuild/es:v2.8.0
+    out: web/src/gen
+    opt:
+      - target=js
